@@ -1,0 +1,56 @@
+version: "3.8"
+
+services:
+  # Structured Relational Data, Client Memory, Episodic Data
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: agies_user
+      POSTGRES_PASSWORD: agies_password
+      POSTGRES_DB: agies_memory
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agies_user -d agies_memory"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Real-time state, job queues, lock management
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  # Analytics Engine, Event Streams, Metric Histories
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    environment:
+      CLICKHOUSE_DB: agies_analytics
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: ''
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+
+  # Vector DB for Pattern Similarity and Strategic Memory
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  pg_data:
+  redis_data:
+  clickhouse_data:
+  qdrant_data:

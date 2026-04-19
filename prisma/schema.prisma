@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// 4-LAYER MEMORY SYSTEM SCHEMA
+// ==========================================
+
+// 1. EPISODIC MEMORY (PostgreSQL + ClickHouse mapped)
+// Stores events, actions, outcomes in real-time
+model EpisodicEvent {
+  id              String   @id @default(uuid())
+  timestamp       DateTime @default(now())
+  accountId       String
+  campaignId      String
+  eventType       String   // e.g. CPC_SPIKE
+  metricDelta     Float
+  rawMetrics      Json
+  status          String   // NEW, PROCESSED, NEEDS_CLARIFICATION
+  
+  decisions       Decision[]
+  learningOutcomes LearningOutcome[]
+}
+
+// 2. PATTERN MEMORY (PostgreSQL Metadata mapping to Vector DB)
+// Cross-account behavior patterns
+model PatternRecord {
+  id                 String   @id @default(uuid())
+  patternHash        String   @unique
+  occurrenceCount    Int      @default(1)
+  similarityScore    Float
+  vectorDbReference  String   // Links to Qdrant/Pinecone Embedding
+  lastSeenAt         DateTime @default(now())
+}
+
+// 3. STRATEGIC MEMORY
+// Proven optimization strategies validated by Sandbox
+model StrategicRule {
+  id                 String   @id @default(uuid())
+  name               String
+  triggerConditions  Json
+  targetAdjustments  Json
+  confidenceLevel    Float
+  vectorDbReference  String   // Semantic search for strategy
+}
+
+// 4. CLIENT MEMORY
+// Client behavior, preferences, risk level
+model ClientProfile {
+  accountId          String   @id
+  riskTolerance      RiskLevel @default(MEDIUM)
+  maxBudgetFlex      Float    @default(0.2)
+  sandboxEnforced    Boolean  @default(true)
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+// ==========================================
+// AGENT WORKFLOW STATE LOGS
+// ==========================================
+
+model Decision {
+  id              String   @id @default(uuid())
+  eventId         String
+  event           EpisodicEvent @relation(fields: [eventId], references: [id])
+  action          String
+  targetChanges   Json
+  justification   String
+  
+  forecasts       Forecast[]
+  safetyApprovals SafetyApproval[]
+}
+
+model Forecast {
+  id              String   @id @default(uuid())
+  decisionId      String
+  decision        Decision @relation(fields: [decisionId], references: [id])
+  simulatedCostImpact  Float
+  simulatedConvImpact  Float
+  assessedRiskLevel    RiskLevel
+  simulatedRollbackEffort String
+}
+
+model SafetyApproval {
+  id              String   @id @default(uuid())
+  decisionId      String
+  decision        Decision @relation(fields: [decisionId], references: [id])
+  approved        Boolean
+  sandboxOnly     Boolean
+  reason          String
+}
+
+model LearningOutcome {
+  id              String   @id @default(uuid())
+  eventId         String
+  event           EpisodicEvent @relation(fields: [eventId], references: [id])
+  actionReviewed  String
+  outcome         String
+  vectorEmbeddingRef String
+}

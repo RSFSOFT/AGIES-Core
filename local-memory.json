@@ -1,0 +1,676 @@
+{
+  "logs": [
+    {
+      "timestamp": "2026-04-19T22:45:53.372Z",
+      "agent": "SYSTEM_ADMIN",
+      "actionContext": "Sandbox mode changed to: true",
+      "payload": {
+        "sandboxMode": true
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:52.757Z",
+      "agent": "SYSTEM_ADMIN",
+      "actionContext": "Sandbox mode changed to: false",
+      "payload": {
+        "sandboxMode": false
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:51.887Z",
+      "agent": "SYSTEM_ADMIN",
+      "actionContext": "Sandbox mode changed to: true",
+      "payload": {
+        "sandboxMode": true
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:49.609Z",
+      "agent": "SYSTEM_ADMIN",
+      "actionContext": "Sandbox mode changed to: false",
+      "payload": {
+        "sandboxMode": false
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.171Z",
+      "agent": "SYSTEM_SIMULATOR",
+      "actionContext": "Simulation COMPLETE: 1 days across 10 accounts successfully trained.",
+      "payload": {
+        "status": "FINISHED"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.171Z",
+      "agent": "ExecutionEngine",
+      "actionContext": "Sandbox Mutation Dispatched",
+      "payload": {
+        "target": "MOCK_API_LAYER",
+        "changes": {
+          "reason": "Monitor account stability."
+        }
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.171Z",
+      "agent": "SafetyGovernor",
+      "actionContext": "Evaluated Safety Bound",
+      "payload": {
+        "decisionId": "b3db0185-12aa-4805-939e-d8e7d30d911f",
+        "approved": true,
+        "sandboxOnly": true,
+        "reason": "Forecast within acceptable safety margins."
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.171Z",
+      "agent": "ForecastingEngine",
+      "actionContext": "Generated Forecast",
+      "payload": {
+        "decisionId": "b3db0185-12aa-4805-939e-d8e7d30d911f",
+        "simulatedCostImpact": -81.981715130378,
+        "simulatedConversionImpact": -1,
+        "assessedRiskLevel": "LOW",
+        "simulatedRollbackEffort": "TRIVIAL"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.170Z",
+      "agent": "DecisionEngine",
+      "actionContext": "Generated Decision",
+      "payload": {
+        "decisionId": "b3db0185-12aa-4805-939e-d8e7d30d911f",
+        "eventId": "01870f35-e473-4f2e-8d95-9882860c696b",
+        "action": "MONITOR",
+        "targetChanges": {
+          "reason": "Monitor account stability."
+        },
+        "justification": "Based on confidence score of 0.45"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.170Z",
+      "agent": "IntelligenceAnalyst",
+      "actionContext": "Generated Intel",
+      "payload": {
+        "eventId": "01870f35-e473-4f2e-8d95-9882860c696b",
+        "historicalPatternMatch": 0.4,
+        "clientRiskTolerance": "HIGH",
+        "memoryInsights": [
+          "Qdrant Vector Match [id: a1781ee7-404e-4873-9f6d-d459c4dd55fb]: Pattern score shows 40% similarity to past regressions.",
+          "ClickHouse Anomaly Window: Metric delta correlates with 14 other instances logged in the past 7 days.",
+          "Client risk tolerance identified as: HIGH"
+        ],
+        "recommendedStrategy": "Monitor account stability.",
+        "confidenceScore": 0.45
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.169Z",
+      "agent": "EventDetection",
+      "actionContext": "Detected Anomaly: WASTE_TRAFFIC",
+      "payload": {
+        "eventId": "01870f35-e473-4f2e-8d95-9882860c696b",
+        "timestamp": "2026-04-19T22:45:48.169Z",
+        "accountId": "ACCT-1004",
+        "campaignId": "CAMP-3059",
+        "type": "WASTE_TRAFFIC",
+        "metricDelta": 0.7263172442011541,
+        "rawMetrics": {
+          "simulatedDay": 1
+        },
+        "status": "NEW"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.169Z",
+      "agent": "ExecutionEngine",
+      "actionContext": "Sandbox Mutation Dispatched",
+      "payload": {
+        "target": "MOCK_API_LAYER",
+        "changes": {
+          "reason": "Apply immediate CPC cap and pause broad match keywords."
+        }
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.169Z",
+      "agent": "SafetyGovernor",
+      "actionContext": "Evaluated Safety Bound",
+      "payload": {
+        "decisionId": "0b701e16-10c4-4bcb-bd2a-502dd8c5d82a",
+        "approved": true,
+        "sandboxOnly": true,
+        "reason": "Forecast within acceptable safety margins."
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.169Z",
+      "agent": "ForecastingEngine",
+      "actionContext": "Generated Forecast",
+      "payload": {
+        "decisionId": "0b701e16-10c4-4bcb-bd2a-502dd8c5d82a",
+        "simulatedCostImpact": -87.98509713519623,
+        "simulatedConversionImpact": -1,
+        "assessedRiskLevel": "LOW",
+        "simulatedRollbackEffort": "TRIVIAL"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.168Z",
+      "agent": "DecisionEngine",
+      "actionContext": "Generated Decision",
+      "payload": {
+        "decisionId": "0b701e16-10c4-4bcb-bd2a-502dd8c5d82a",
+        "eventId": "856c64cb-d426-405a-8809-4c9b6fc00ee5",
+        "action": "FIX",
+        "targetChanges": {
+          "reason": "Apply immediate CPC cap and pause broad match keywords."
+        },
+        "justification": "Based on confidence score of 0.9"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.168Z",
+      "agent": "IntelligenceAnalyst",
+      "actionContext": "Generated Intel",
+      "payload": {
+        "eventId": "856c64cb-d426-405a-8809-4c9b6fc00ee5",
+        "historicalPatternMatch": 0.85,
+        "clientRiskTolerance": "LOW",
+        "memoryInsights": [
+          "Qdrant Vector Match [id: b6a83c20-c388-49f3-b4aa-18ec514b77e2]: Pattern score shows 85% similarity to past regressions.",
+          "ClickHouse Anomaly Window: Metric delta correlates with 14 other instances logged in the past 7 days.",
+          "Client risk tolerance identified as: LOW"
+        ],
+        "recommendedStrategy": "Apply immediate CPC cap and pause broad match keywords.",
+        "confidenceScore": 0.9
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.167Z",
+      "agent": "EventDetection",
+      "actionContext": "Detected Anomaly: CPC_SPIKE",
+      "payload": {
+        "eventId": "856c64cb-d426-405a-8809-4c9b6fc00ee5",
+        "timestamp": "2026-04-19T22:45:48.167Z",
+        "accountId": "ACCT-1003",
+        "campaignId": "CAMP-1062",
+        "type": "CPC_SPIKE",
+        "metricDelta": 0.21978455718021173,
+        "rawMetrics": {
+          "simulatedDay": 1
+        },
+        "status": "NEW"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.167Z",
+      "agent": "ExecutionEngine",
+      "actionContext": "Sandbox Mutation Dispatched",
+      "payload": {
+        "target": "MOCK_API_LAYER",
+        "changes": {
+          "reason": "Monitor account stability."
+        }
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.167Z",
+      "agent": "SafetyGovernor",
+      "actionContext": "Evaluated Safety Bound",
+      "payload": {
+        "decisionId": "93a11ffc-7d98-4ac8-8233-63f8c7068276",
+        "approved": true,
+        "sandboxOnly": true,
+        "reason": "Forecast within acceptable safety margins."
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.167Z",
+      "agent": "ForecastingEngine",
+      "actionContext": "Generated Forecast",
+      "payload": {
+        "decisionId": "93a11ffc-7d98-4ac8-8233-63f8c7068276",
+        "simulatedCostImpact": -85.53288891401868,
+        "simulatedConversionImpact": -1,
+        "assessedRiskLevel": "LOW",
+        "simulatedRollbackEffort": "TRIVIAL"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.166Z",
+      "agent": "DecisionEngine",
+      "actionContext": "Generated Decision",
+      "payload": {
+        "decisionId": "93a11ffc-7d98-4ac8-8233-63f8c7068276",
+        "eventId": "0e0de2b8-194d-4fc6-8809-7b4224e96539",
+        "action": "MONITOR",
+        "targetChanges": {
+          "reason": "Monitor account stability."
+        },
+        "justification": "Based on confidence score of 0.45"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.166Z",
+      "agent": "IntelligenceAnalyst",
+      "actionContext": "Generated Intel",
+      "payload": {
+        "eventId": "0e0de2b8-194d-4fc6-8809-7b4224e96539",
+        "historicalPatternMatch": 0.4,
+        "clientRiskTolerance": "HIGH",
+        "memoryInsights": [
+          "Qdrant Vector Match [id: 5e686be4-b4ce-4478-b4c1-eeb14187ad1e]: Pattern score shows 40% similarity to past regressions.",
+          "ClickHouse Anomaly Window: Metric delta correlates with 14 other instances logged in the past 7 days.",
+          "Client risk tolerance identified as: HIGH"
+        ],
+        "recommendedStrategy": "Monitor account stability.",
+        "confidenceScore": 0.45
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.165Z",
+      "agent": "EventDetection",
+      "actionContext": "Detected Anomaly: WASTE_TRAFFIC",
+      "payload": {
+        "eventId": "0e0de2b8-194d-4fc6-8809-7b4224e96539",
+        "timestamp": "2026-04-19T22:45:48.165Z",
+        "accountId": "ACCT-1004",
+        "campaignId": "CAMP-4467",
+        "type": "WASTE_TRAFFIC",
+        "metricDelta": 1.1737823108705958,
+        "rawMetrics": {
+          "simulatedDay": 1
+        },
+        "status": "NEW"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.165Z",
+      "agent": "ExecutionEngine",
+      "actionContext": "Sandbox Mutation Dispatched",
+      "payload": {
+        "target": "MOCK_API_LAYER",
+        "changes": {
+          "reason": "Monitor account stability."
+        }
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.165Z",
+      "agent": "SafetyGovernor",
+      "actionContext": "Evaluated Safety Bound",
+      "payload": {
+        "decisionId": "6fccb518-4dbc-41c8-983e-703001667250",
+        "approved": true,
+        "sandboxOnly": true,
+        "reason": "Forecast within acceptable safety margins."
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.164Z",
+      "agent": "ForecastingEngine",
+      "actionContext": "Generated Forecast",
+      "payload": {
+        "decisionId": "6fccb518-4dbc-41c8-983e-703001667250",
+        "simulatedCostImpact": -91.50399695753003,
+        "simulatedConversionImpact": -1,
+        "assessedRiskLevel": "LOW",
+        "simulatedRollbackEffort": "TRIVIAL"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.164Z",
+      "agent": "DecisionEngine",
+      "actionContext": "Generated Decision",
+      "payload": {
+        "decisionId": "6fccb518-4dbc-41c8-983e-703001667250",
+        "eventId": "8119cf04-7e57-41f1-a749-c6a2dcef36ad",
+        "action": "MONITOR",
+        "targetChanges": {
+          "reason": "Monitor account stability."
+        },
+        "justification": "Based on confidence score of 0.45"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.164Z",
+      "agent": "IntelligenceAnalyst",
+      "actionContext": "Generated Intel",
+      "payload": {
+        "eventId": "8119cf04-7e57-41f1-a749-c6a2dcef36ad",
+        "historicalPatternMatch": 0.4,
+        "clientRiskTolerance": "MEDIUM",
+        "memoryInsights": [
+          "Qdrant Vector Match [id: 2dcded11-978b-4e09-9845-c53117a60f0f]: Pattern score shows 40% similarity to past regressions.",
+          "ClickHouse Anomaly Window: Metric delta correlates with 14 other instances logged in the past 7 days.",
+          "Client risk tolerance identified as: MEDIUM"
+        ],
+        "recommendedStrategy": "Monitor account stability.",
+        "confidenceScore": 0.45
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.163Z",
+      "agent": "EventDetection",
+      "actionContext": "Detected Anomaly: WASTE_TRAFFIC",
+      "payload": {
+        "eventId": "8119cf04-7e57-41f1-a749-c6a2dcef36ad",
+        "timestamp": "2026-04-19T22:45:48.163Z",
+        "accountId": "ACCT-1001",
+        "campaignId": "CAMP-371",
+        "type": "WASTE_TRAFFIC",
+        "metricDelta": 0.9801134917411263,
+        "rawMetrics": {
+          "simulatedDay": 1
+        },
+        "status": "NEW"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.162Z",
+      "agent": "ExecutionEngine",
+      "actionContext": "Sandbox Mutation Dispatched",
+      "payload": {
+        "target": "MOCK_API_LAYER",
+        "changes": {
+          "reason": "Audit billing issues and recent budget modifications."
+        }
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.162Z",
+      "agent": "SafetyGovernor",
+      "actionContext": "Evaluated Safety Bound",
+      "payload": {
+        "decisionId": "b0d2f6f2-593b-4edd-8241-bb52079752a3",
+        "approved": true,
+        "sandboxOnly": true,
+        "reason": "Forecast within acceptable safety margins."
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.161Z",
+      "agent": "ForecastingEngine",
+      "actionContext": "Generated Forecast",
+      "payload": {
+        "decisionId": "b0d2f6f2-593b-4edd-8241-bb52079752a3",
+        "simulatedCostImpact": -93.85464827704715,
+        "simulatedConversionImpact": -1,
+        "assessedRiskLevel": "LOW",
+        "simulatedRollbackEffort": "TRIVIAL"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.161Z",
+      "agent": "DecisionEngine",
+      "actionContext": "Generated Decision",
+      "payload": {
+        "decisionId": "b0d2f6f2-593b-4edd-8241-bb52079752a3",
+        "eventId": "6ac4dd47-db57-48a1-ad27-bd46d78a53b2",
+        "action": "FIX",
+        "targetChanges": {
+          "reason": "Audit billing issues and recent budget modifications."
+        },
+        "justification": "Based on confidence score of 0.9700000000000001"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.160Z",
+      "agent": "IntelligenceAnalyst",
+      "actionContext": "Generated Intel",
+      "payload": {
+        "eventId": "6ac4dd47-db57-48a1-ad27-bd46d78a53b2",
+        "historicalPatternMatch": 0.92,
+        "clientRiskTolerance": "MEDIUM",
+        "memoryInsights": [
+          "Qdrant Vector Match [id: 9e3c8a65-11ef-45f4-9bb8-3e65868f075b]: Pattern score shows 92% similarity to past regressions.",
+          "ClickHouse Anomaly Window: Metric delta correlates with 14 other instances logged in the past 7 days.",
+          "Client risk tolerance identified as: MEDIUM"
+        ],
+        "recommendedStrategy": "Audit billing issues and recent budget modifications.",
+        "confidenceScore": 0.9700000000000001
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.158Z",
+      "agent": "EventDetection",
+      "actionContext": "Detected Anomaly: BUDGET_DROP",
+      "payload": {
+        "eventId": "6ac4dd47-db57-48a1-ad27-bd46d78a53b2",
+        "timestamp": "2026-04-19T22:45:48.157Z",
+        "accountId": "ACCT-1007",
+        "campaignId": "CAMP-2763",
+        "type": "BUDGET_DROP",
+        "metricDelta": 1.3542476861806902,
+        "rawMetrics": {
+          "simulatedDay": 1
+        },
+        "status": "NEW"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.156Z",
+      "agent": "SYSTEM_SIMULATOR",
+      "actionContext": "Generated 10 client accounts.",
+      "payload": {}
+    },
+    {
+      "timestamp": "2026-04-19T22:45:48.156Z",
+      "agent": "SYSTEM_SIMULATOR",
+      "actionContext": "Initializing 1 day simulation across 10 accounts...",
+      "payload": {
+        "status": "STARTING"
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:38.359Z",
+      "agent": "SYSTEM_ADMIN",
+      "actionContext": "Sandbox mode changed to: true",
+      "payload": {
+        "sandboxMode": true
+      }
+    },
+    {
+      "timestamp": "2026-04-19T22:45:35.807Z",
+      "agent": "SYSTEM_ADMIN",
+      "actionContext": "Sandbox mode changed to: false",
+      "payload": {
+        "sandboxMode": false
+      }
+    }
+  ],
+  "episodic": [
+    [
+      "6ac4dd47-db57-48a1-ad27-bd46d78a53b2",
+      {
+        "phase": "DETECTED",
+        "payload": {
+          "eventId": "6ac4dd47-db57-48a1-ad27-bd46d78a53b2",
+          "timestamp": "2026-04-19T22:45:48.157Z",
+          "accountId": "ACCT-1007",
+          "campaignId": "CAMP-2763",
+          "type": "BUDGET_DROP",
+          "metricDelta": 1.3542476861806902,
+          "rawMetrics": {
+            "simulatedDay": 1
+          },
+          "status": "NEW"
+        }
+      }
+    ],
+    [
+      "8119cf04-7e57-41f1-a749-c6a2dcef36ad",
+      {
+        "phase": "DETECTED",
+        "payload": {
+          "eventId": "8119cf04-7e57-41f1-a749-c6a2dcef36ad",
+          "timestamp": "2026-04-19T22:45:48.163Z",
+          "accountId": "ACCT-1001",
+          "campaignId": "CAMP-371",
+          "type": "WASTE_TRAFFIC",
+          "metricDelta": 0.9801134917411263,
+          "rawMetrics": {
+            "simulatedDay": 1
+          },
+          "status": "NEW"
+        }
+      }
+    ],
+    [
+      "0e0de2b8-194d-4fc6-8809-7b4224e96539",
+      {
+        "phase": "DETECTED",
+        "payload": {
+          "eventId": "0e0de2b8-194d-4fc6-8809-7b4224e96539",
+          "timestamp": "2026-04-19T22:45:48.165Z",
+          "accountId": "ACCT-1004",
+          "campaignId": "CAMP-4467",
+          "type": "WASTE_TRAFFIC",
+          "metricDelta": 1.1737823108705958,
+          "rawMetrics": {
+            "simulatedDay": 1
+          },
+          "status": "NEW"
+        }
+      }
+    ],
+    [
+      "856c64cb-d426-405a-8809-4c9b6fc00ee5",
+      {
+        "phase": "DETECTED",
+        "payload": {
+          "eventId": "856c64cb-d426-405a-8809-4c9b6fc00ee5",
+          "timestamp": "2026-04-19T22:45:48.167Z",
+          "accountId": "ACCT-1003",
+          "campaignId": "CAMP-1062",
+          "type": "CPC_SPIKE",
+          "metricDelta": 0.21978455718021173,
+          "rawMetrics": {
+            "simulatedDay": 1
+          },
+          "status": "NEW"
+        }
+      }
+    ],
+    [
+      "01870f35-e473-4f2e-8d95-9882860c696b",
+      {
+        "phase": "DETECTED",
+        "payload": {
+          "eventId": "01870f35-e473-4f2e-8d95-9882860c696b",
+          "timestamp": "2026-04-19T22:45:48.169Z",
+          "accountId": "ACCT-1004",
+          "campaignId": "CAMP-3059",
+          "type": "WASTE_TRAFFIC",
+          "metricDelta": 0.7263172442011541,
+          "rawMetrics": {
+            "simulatedDay": 1
+          },
+          "status": "NEW"
+        }
+      }
+    ]
+  ],
+  "pattern": [
+    [
+      "BUDGET_DROP_PATTERN_002",
+      1
+    ],
+    [
+      "CPC_SPIKE_PATTERN_001",
+      1
+    ]
+  ],
+  "strategic": [],
+  "client": [
+    [
+      "ACCT-101",
+      {
+        "riskTolerance": "LOW",
+        "maxBudgetFlex": 0.1
+      }
+    ],
+    [
+      "ACCT-202",
+      {
+        "riskTolerance": "HIGH",
+        "maxBudgetFlex": 0.5
+      }
+    ],
+    [
+      "ACCT-1001",
+      {
+        "riskTolerance": "MEDIUM",
+        "maxBudgetFlex": 0.1596614448365835
+      }
+    ],
+    [
+      "ACCT-1002",
+      {
+        "riskTolerance": "HIGH",
+        "maxBudgetFlex": 0.15008448028364263
+      }
+    ],
+    [
+      "ACCT-1003",
+      {
+        "riskTolerance": "LOW",
+        "maxBudgetFlex": 0.17323799896724462
+      }
+    ],
+    [
+      "ACCT-1004",
+      {
+        "riskTolerance": "HIGH",
+        "maxBudgetFlex": 0.39878619647033997
+      }
+    ],
+    [
+      "ACCT-1005",
+      {
+        "riskTolerance": "MEDIUM",
+        "maxBudgetFlex": 0.11932480888796371
+      }
+    ],
+    [
+      "ACCT-1006",
+      {
+        "riskTolerance": "LOW",
+        "maxBudgetFlex": 0.2924125567570015
+      }
+    ],
+    [
+      "ACCT-1007",
+      {
+        "riskTolerance": "MEDIUM",
+        "maxBudgetFlex": 0.23675571102414575
+      }
+    ],
+    [
+      "ACCT-1008",
+      {
+        "riskTolerance": "HIGH",
+        "maxBudgetFlex": 0.1582423705408744
+      }
+    ],
+    [
+      "ACCT-1009",
+      {
+        "riskTolerance": "LOW",
+        "maxBudgetFlex": 0.10025760883758568
+      }
+    ],
+    [
+      "ACCT-1010",
+      {
+        "riskTolerance": "HIGH",
+        "maxBudgetFlex": 0.2517233499253586
+      }
+    ]
+  ],
+  "settings": {
+    "sandboxMode": true
+  }
+}
